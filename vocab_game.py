@@ -92,11 +92,11 @@ ans2 = st.text_input(
     value=st.session_state.ans2_val,
 )
 ans3 = st.text_input(
-    "ข้อ 3: thai people like drink 'ch_t___'. ",
+    "ข้อ 3: thai people like drink `ch_t___`. ",
     value=st.session_state.ans3_val,
 )
 ans4 = st.text_input(
-    "ข้อ 4: fish orange color and yummy 'sa_m__'. 🐟",
+    "ข้อ 4: fish orange color and yummy `sa_m__`. 🐟",
     value=st.session_state.ans4_val,
 )
 
