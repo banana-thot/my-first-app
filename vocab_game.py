@@ -11,12 +11,30 @@ if "ans3_val" not in st.session_state:
     st.session_state.ans3_val = ""
 if "ans4_val" not in st.session_state:
     st.session_state.ans4_val = ""
+if "ans5_val" not in st.session_state:
+    st.session_state.ans5_val = ""
+if "ans6_val" not in st.session_state:
+    st.session_state.ans6_val = ""
+if "ans7_val" not in st.session_state:
+    st.session_state.ans7_val = ""
+if "ans8_val" not in st.session_state:
+    st.session_state.ans8_val = ""
+if "ans9_val" not in st.session_state:
+    st.session_state.ans9_val = ""
+if "ans10_val" not in st.session_state:
+    st.session_state.ans10_val = ""
 
 def reset_game():
-    st.session_state.ans1_val = ""  # เคลียร์ค่าช่องข้อ 1
-    st.session_state.ans2_val = ""  # เคลียร์ค่าช่องข้อ 2
+    st.session_state.ans1_val = "" 
+    st.session_state.ans2_val = ""  
     st.session_state.ans3_val = ""
     st.session_state.ans4_val = ""
+    st.session_state.ans5_val = "" 
+    st.session_state.ans6_val = ""  
+    st.session_state.ans7_val = ""
+    st.session_state.ans8_val = ""
+    st.session_state.ans9_val = "" 
+    st.session_state.ans10_val = "" 
     st.session_state.start = time.time()  # เริ่มเวลาใหม่
     st.session_state.is_ended = False  # ปิด Dialog
 
@@ -30,6 +48,12 @@ def show_result_dialog(ans1, ans2):
     u_ans2 = ans2.strip().lower()
     u_ans3 = ans3.strip().lower()
     u_ans4 = ans4.strip().lower()
+    u_ans5 = ans5.strip().lower()
+    u_ans6 = ans6.strip().lower()
+    u_ans7 = ans7.strip().lower()
+    u_ans8 = ans8.strip().lower()
+    u_ans9 = ans9.trip().lower()
+    u_ans10 = ans10.strip().lower()
 
     if u_ans1 == "apple":
         st.success("✅ ข้อ 1: ถูกต้อง")
@@ -49,17 +73,54 @@ def show_result_dialog(ans1, ans2):
         st.success("✅ ข้อ 3: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 3: ยังไม่ถูกต้อง (คุณตอบ '{u_ans2}')")
+        st.error(f"❌ ข้อ 3: ยังไม่ถูกต้อง (คุณตอบ '{u_ans3}')")
 
     if u_ans4 == "salmon":
         st.success("✅ ข้อ 4: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 4: ยังไม่ถูกต้อง (คุณตอบ '{u_ans2}')")
+        st.error(f"❌ ข้อ 4: ยังไม่ถูกต้อง (คุณตอบ '{u_ans4}')")
+        
+    if u_ans5 == "money":
+        st.success("✅ ข้อ 5: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 5: ยังไม่ถูกต้อง (คุณตอบ '{u_ans5}')")
+
+    if u_ans6 == "lemon":
+        st.success("✅ ข้อ 6: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 6: ยังไม่ถูกต้อง (คุณตอบ '{u_ans6}')")
+        
+    if u_ans7 == "ipad":
+        st.success("✅ ข้อ 7: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 7: ยังไม่ถูกต้อง (คุณตอบ '{u_ans7}')")
+
+    if u_ans8 == "monday":
+        st.success("✅ ข้อ 8: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 8: ยังไม่ถูกต้อง (คุณตอบ '{u_ans8}')")
+
+    if u_ans9 == "gray":
+        st.success("✅ ข้อ 9: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 9: ยังไม่ถูกต้อง (คุณตอบ '{u_ans9}')")
+
+    if u_ans10 == "pink":
+        st.success("✅ ข้อ 10: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 10: ยังไม่ถูกต้อง (คุณตอบ '{u_ans10}')")
+        
 
     st.info(f"🏆 ได้คะแนนรวม: {score} คะแนน")
 
-    if score == 4:
+    if score == 10:
         st.success("🎉 You win!")
     else:
         st.error("💀 You lose!")
@@ -98,6 +159,31 @@ ans3 = st.text_input(
 ans4 = st.text_input(
     "ข้อ 4: fish orange color and yummy `sa_m__`. 🐟",
     value=st.session_state.ans4_val,
+)
+
+ans5 = st.text_input(
+    "ข้อ 5: thing use `m _ _ ey` to buy or shopping. 🎁",
+    value=st.session_state.ans1_val,
+)
+ans6 = st.text_input(
+    "ข้อ 6: fruit yellow Sour taste `l _ m _ _`. 🍋 ",
+    value=st.session_state.ans2_val,
+)
+ans7 = st.text_input(
+    "ข้อ 7: digital big Screen from apple company `_ p a _`. 💻",
+    value=st.session_state.ans3_val,
+)
+ans8 = st.text_input(
+    "ข้อ 8: frist day go to school `m _ n d a _`. ⏰",
+    value=st.session_state.ans4_val,
+)
+ans9 = st.text_input(
+    "ข้อ 9: color `g _ _ y` dark and a little bit while. 🖊️",
+    value=st.session_state.ans1_val,
+)
+ans10 = st.text_input(
+    "ข้อ 10: color `f _ s h` Cats love to eat . 🐟",
+    value=st.session_state.ans2_val,
 )
 
 # อัปเดตค่าล่าสุดเข้าตัวแปร
